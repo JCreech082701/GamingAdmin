@@ -43,10 +43,16 @@
 
         </div>
     </div>
+    <a asp-controller="GamerReviews" asp-action="Create" asp-route-gameId ="@Model.Id">Post Review</a>
 
 </div>
 
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    @* @if (UserIsInRole("administrator"))
+    {
+    <span>
+        <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    </span>    
+    } *@
     <a asp-action="Index">Back to List</a>
 </div>

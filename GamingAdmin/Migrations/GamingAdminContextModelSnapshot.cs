@@ -88,6 +88,41 @@ namespace GamingAdmin.Migrations
                     b.ToTable("GamerRating");
                 });
 
+            modelBuilder.Entity("GamingAdmin.Models.GamerReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Genre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("GamerReview");
+                });
+
             modelBuilder.Entity("GamingAdmin.Models.Genre", b =>
                 {
                     b.Property<int>("Id")
@@ -122,6 +157,22 @@ namespace GamingAdmin.Migrations
                     b.Navigation("GamerRating");
 
                     b.Navigation("Genre");
+                });
+
+            modelBuilder.Entity("GamingAdmin.Models.GamerReview", b =>
+                {
+                    b.HasOne("GamingAdmin.Models.Game", "Game")
+                        .WithMany("GamerReviews")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("GamingAdmin.Models.Game", b =>
+                {
+                    b.Navigation("GamerReviews");
                 });
 
             modelBuilder.Entity("GamingAdmin.Models.GamerRating", b =>
