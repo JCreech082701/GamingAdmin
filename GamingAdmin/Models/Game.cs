@@ -59,6 +59,7 @@ namespace GamingAdmin.Models
         //[NotMapped]
         //public IFormFile? ImageFile { get; set; }
 
+        [ValidateNever]
         public string ImageUrl { get; set; } = string.Empty;
 
     } // End of class Game

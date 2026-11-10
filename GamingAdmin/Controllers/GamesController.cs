@@ -3,6 +3,7 @@ using GamingAdmin.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
 
 public class GamesController : Controller
 {
@@ -138,8 +139,8 @@ public class GamesController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
         int? id,
-        [Bind("ImageUrl,Id,Title,Synopsis,GenreId,Platform,GamerRating,Achievements,ReleaseDate,Price")]
-        Game game)
+        [Bind("ImageUrl,Id,Title,Synopsis,GenreId,Platform,GamerRatingId,Achievements,ReleaseDate,Price")]
+        Game game, IFormFile? ImageFile)
     {
         if (id != game.Id)
         {
@@ -148,6 +149,16 @@ public class GamesController : Controller
 
         if (ModelState.IsValid)
         {
+
+            // Holds current image's URL
+            string oldImageUrl = game.ImageUrl;
+            bool newImageChosen = ImageFile != null && ImageFile.Length > 0;
+
+            if (newImageChosen)
+            {
+                var UniqueFileName = $"{Guid.NewGuid()}{Path.GetExtension(ImageFile!.FileName)}";
+                game.ImageUrl = await _blobService.UploadFileAsync(ImageFile, UniqueFileName);
+            }
             try
             {
                 _context.Update(game);
@@ -161,6 +172,13 @@ public class GamesController : Controller
                 }
 
                 throw;
+            }
+
+            // Remove old image once the new one is safely saved
+
+            if (newImageChosen && string.IsNullOrEmpty(oldImageUrl))
+            {
+                await _blobService.DeleteFileAsync(oldImageUrl);
             }
 
             return RedirectToAction(nameof(Index));
@@ -211,10 +229,15 @@ public class GamesController : Controller
 
         if (game != null)
         {
+            string imageUrl = game.ImageUrl;
             _context.Game.Remove(game);
-        }
+            await _context.SaveChangesAsync();
 
-        await _context.SaveChangesAsync();
+            if (!string.IsNullOrEmpty(imageUrl))
+            {
+                await _blobService.DeleteFileAsync(imageUrl);
+            }
+        }
 
         return RedirectToAction(nameof(Index));
     }
