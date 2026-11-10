@@ -14,19 +14,13 @@ namespace GamingAdmin.Models
         public int GenreId { get; set; }
 
         [ValidateNever]
-        [ScaffoldColumn(false)]
-        public Genre Genre { get; set; } = default!;
+        public Genre Genre { get; set; } = null!;
 
         // This is my version of AudienceRating, commented out Rating
         public int GamerRatingId { get; set; }
 
         [ValidateNever]
-        public GamerRating GamerRating { get; set; } = default!;
-
-        // GameReview
-        [ValidateNever]
-        [ScaffoldColumn(false)]
-        public List<GamerReview> GamerReviews { get; set; } = new List<GamerReview>();
+        public GamerRating GamerRating { get; set; } = null!;
         
 
         // Data Annotations for validation and display purposes
