@@ -21,7 +21,11 @@ namespace GamingAdmin.Models
 
         [ValidateNever]
         public GamerRating GamerRating { get; set; } = null!;
-        
+
+        // navigation property - a game has many gamer reviews
+        [ValidateNever]
+        [ScaffoldColumn(false)]
+        public List<GamerReview> GamerReviews { get; set; } = new List<GamerReview>();
 
         // Data Annotations for validation and display purposes
         [Required(ErrorMessage = "Title is required")]
@@ -52,6 +56,7 @@ namespace GamingAdmin.Models
         [DisplayFormat(DataFormatString = "{0:MMMM d, yyyy}")]
         public DateTime ReleaseDate { get; set; }
 
+        [Column(TypeName = "decimal(18, 2)")]
         [Required(ErrorMessage = "Price is required")]
         [Range(0.01, 1000.00, ErrorMessage = "Price must be between $0.01 and $1000.00")]
         public decimal Price { get; set; }
@@ -59,6 +64,7 @@ namespace GamingAdmin.Models
         //[NotMapped]
         //public IFormFile? ImageFile { get; set; }
 
+        [ValidateNever]
         public string ImageUrl { get; set; } = string.Empty;
 
     } // End of class Game

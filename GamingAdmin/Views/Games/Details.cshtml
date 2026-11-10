@@ -23,7 +23,7 @@
                 <dd class="col-sm-11">@Html.DisplayFor(model => model.Synopsis)</dd>
 
                 <dt class="col-sm-1">@Html.DisplayNameFor(model => model.Genre):</dt>
-                <dd class="col-sm-11">@Html.DisplayFor(model => model.Genre)</dd>
+                <dd class="col-sm-11">@Html.DisplayFor(model => model.Genre.Title)</dd>
 
                 <dt class="col-sm-1">@Html.DisplayNameFor(model => model.Platform):</dt>
                 <dd class="col-sm-11">@Html.DisplayFor(model => model.Platform)</dd>
@@ -46,7 +46,15 @@
 
 </div>
 
+<div class="mb-3">
+    <a asp-controller="GamerReviews" asp-action="Create" asp-route-gameId="@Model.Id" class="btn btn-primary">Post Review</a>
+</div>
+
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    @if (User.IsInRole("administrator")) {
+        <span>
+            <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+        </span>
+    }
     <a asp-action="Index">Back to List</a>
 </div>

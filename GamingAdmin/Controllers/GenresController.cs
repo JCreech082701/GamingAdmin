@@ -1,8 +1,9 @@
-
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using GamingAdmin.Models;
 
+[Authorize(Roles = "administrator")]
 public class GenresController : Controller
 {
     private readonly GamingAdminContext _context;

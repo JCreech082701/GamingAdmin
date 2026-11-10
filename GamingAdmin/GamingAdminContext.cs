@@ -7,4 +7,8 @@ public class GamingAdminContext(DbContextOptions<GamingAdminContext> options) : 
     public DbSet<GamingAdmin.Models.Genre> Genre { get; set; } = default!;
     public DbSet<GamingAdmin.Models.GamerRating> GamerRating { get; set; } = default!;
 
+    public DbSet<GamingAdmin.Models.GamerReview> GamerReview { get; set; } = default!;
+
+    public DbSet<GamingAdmin.Models.UserSnapshot> UserSnapshot { get; set; } = default!;
+
 }

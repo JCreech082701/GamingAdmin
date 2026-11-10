@@ -1,5 +1,6 @@
 ﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
+using Azure.Storage.Blobs.Specialized;
 using GamingAdmin.Services;
 
 namespace GamingAdmin.Services
@@ -51,6 +52,15 @@ namespace GamingAdmin.Services
 
             // return the URL for the saved file
             return blobClient.Uri.ToString();
+        }
+
+        public async Task DeleteFileAsync(string fileUrl)
+        {
+            var containerClient = blobServiceClient.GetBlobContainerClient(containerName);
+
+            string blobName = Path.GetFileName(new Uri(fileUrl).LocalPath);
+
+            await containerClient.GetBlockBlobClient(blobName).DeleteIfExistsAsync();
         }
     }
 }

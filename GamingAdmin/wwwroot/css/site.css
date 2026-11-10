@@ -141,3 +141,16 @@ body {
     padding: 20px;
     box-shadow: 0 0 10px white;
 }
+
+.navbar-brand img {
+    max-height: 50px;
+    width: auto;
+}
+
+/* Thumbnail and large image*/
+/*.thumbnail {
+    width: 80px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+}*/

@@ -1,9 +1,12 @@
 using GamingAdmin.Models;
 using GamingAdmin.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
 
+[Authorize]
 public class GamesController : Controller
 {
     private readonly GamingAdminContext _context;
@@ -37,6 +40,7 @@ public class GamesController : Controller
 
         var game = await _context.Game            
             .Include(g => g.Genre)
+            .Include(g => g.GamerRating)
             .FirstOrDefaultAsync(m => m.Id == id);
 
         if (game == null)
@@ -48,6 +52,7 @@ public class GamesController : Controller
     }
 
     // GET: Games/Create
+    [Authorize(Roles = "administrator")]
     public IActionResult Create()
     {      
         ViewBag.GenreId = new SelectList(
@@ -66,10 +71,11 @@ public class GamesController : Controller
     // POST: Games/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "administrator")]
     public async Task<IActionResult> Create(
         [Bind("Id,Title,Synopsis,GenreId,Platform,GamerRatingId,Achievements,ReleaseDate,Price,ImageUrl")]
         Game game,
-        IFormFile ImageFile)
+        IFormFile? ImageFile)
     {
         if (ImageFile == null)
         {
@@ -83,7 +89,7 @@ public class GamesController : Controller
             var extension = Path.GetExtension(ImageFile!.FileName);
             var uniqueFileName = $"{Guid.NewGuid()}{extension}";
 
-            string imageUrl = await _blobService.UploadFileAsync(ImageFile, ImageFile.FileName);
+            string imageUrl = await _blobService.UploadFileAsync(ImageFile, uniqueFileName);
 
             game.ImageUrl = imageUrl;
 
@@ -97,13 +103,14 @@ public class GamesController : Controller
         ViewBag.GenreId = new SelectList( genres, "Id", "Title", game.GenreId);
 
         var ratings = _context.GamerRating.ToList();
-        ViewBag.GamerRatingId = new SelectList(genres, "Id", "Title", game.GamerRatingId);
+        ViewBag.GamerRatingId = new SelectList( ratings, "Id", "Title", game.GamerRatingId);
 
 
         return View(game);
     }
 
     // GET: Games/Edit/5
+    [Authorize(Roles = "administrator")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -136,10 +143,11 @@ public class GamesController : Controller
     // POST: Games/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "administrator")]
     public async Task<IActionResult> Edit(
         int? id,
-        [Bind("ImageUrl,Id,Title,Synopsis,GenreId,Platform,GamerRating,Achievements,ReleaseDate,Price")]
-        Game game)
+        [Bind("ImageUrl,Id,Title,Synopsis,GenreId,Platform,GamerRatingId,Achievements,ReleaseDate,Price")]
+        Game game, IFormFile? ImageFile)
     {
         if (id != game.Id)
         {
@@ -148,6 +156,16 @@ public class GamesController : Controller
 
         if (ModelState.IsValid)
         {
+
+            // Holds current image's URL
+            string oldImageUrl = game.ImageUrl;
+            bool newImageChosen = ImageFile != null && ImageFile.Length > 0;
+
+            if (newImageChosen)
+            {
+                var UniqueFileName = $"{Guid.NewGuid()}{Path.GetExtension(ImageFile!.FileName)}";
+                game.ImageUrl = await _blobService.UploadFileAsync(ImageFile, UniqueFileName);
+            }
             try
             {
                 _context.Update(game);
@@ -161,6 +179,13 @@ public class GamesController : Controller
                 }
 
                 throw;
+            }
+
+            // Remove old image once the new one is safely saved
+
+            if (newImageChosen && !string.IsNullOrEmpty(oldImageUrl))
+            {
+                await _blobService.DeleteFileAsync(oldImageUrl);
             }
 
             return RedirectToAction(nameof(Index));
@@ -182,6 +207,7 @@ public class GamesController : Controller
     }
 
     // GET: Games/Delete/5
+    [Authorize(Roles = "administrator")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -205,16 +231,22 @@ public class GamesController : Controller
     // POST: Games/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "administrator")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var game = await _context.Game.FindAsync(id);
 
         if (game != null)
         {
+            string imageUrl = game.ImageUrl;
             _context.Game.Remove(game);
-        }
+            await _context.SaveChangesAsync();
 
-        await _context.SaveChangesAsync();
+            if (!string.IsNullOrEmpty(imageUrl))
+            {
+                await _blobService.DeleteFileAsync(imageUrl);
+            }
+        }
 
         return RedirectToAction(nameof(Index));
     }

@@ -1,8 +1,10 @@
 
+using GamingAdmin.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using GamingAdmin.Models;
 
+[Authorize(Roles = "administrator")]
 public class GamerRatingsController : Controller
 {
     private readonly GamingAdminContext _context;
