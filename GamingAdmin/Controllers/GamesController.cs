@@ -26,7 +26,7 @@ public class GamesController : Controller
         return View(await _context.Game
             .Include(g => g.Genre)
             .Include(g => g.GamerRating)
-            .OrderBy(g => g.ReleaseDate)
+            .OrderBy(g => g.Title)
             .ToListAsync());
     }
 
