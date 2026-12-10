@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
 
-[Authorize(Roles = "gamer")]
+[Authorize(Roles = "critic")]
 public class GamerReviewsController : Controller
 {
     private readonly GamingAdminContext _context;

@@ -21,31 +21,31 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Games" asp-action="Index">Games</a>
+                                <a class="nav-link text-light" asp-area="" asp-controller="Games" asp-action="Index">Games</a>
                             </li>
 
                             @if (User.IsInRole("administrator"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="Genres" asp-action="Index">Genres</a>
+                                    <a class="nav-link text-light" asp-area="" asp-controller="Genres" asp-action="Index">Genres</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="GamerRatings" asp-action="Index">Ratings</a>
+                                    <a class="nav-link text-light" asp-area="" asp-controller="GamerRatings" asp-action="Index">Ratings</a>
                                 </li>
                             }
 
-                            @if (User.IsInRole("gamer"))
+                            @if (User.IsInRole("critic"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="GamerReviews" asp-action="Index">My Reviews</a>
+                                    <a class="nav-link text-light" asp-area="" asp-controller="GamerReviews" asp-action="Index">My Reviews</a>
                                 </li>
                             }
                         }
@@ -55,16 +55,16 @@
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Logout">Logout</a>
                             </li>
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
                             </li>
                         }
                     </ul>

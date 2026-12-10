@@ -1879,7 +1879,7 @@
   color: rgba(var(--bs-light-rgb), var(--bs-text-opacity)) !important;
 }
 
-.text-dark {
+.text-light {
   --bs-text-opacity: 1;
   color: rgba(var(--bs-dark-rgb), var(--bs-text-opacity)) !important;
 }
@@ -1978,7 +1978,7 @@
   color: var(--bs-light-text-emphasis) !important;
 }
 
-.text-dark-emphasis {
+.text-light-emphasis {
   color: var(--bs-dark-text-emphasis) !important;
 }
 
