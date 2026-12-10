@@ -55,9 +55,6 @@ namespace GamingAdmin.Models
         [Required(ErrorMessage = "Release Date is required")]
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:MMMM d, yyyy}")]
-        [Range(typeof(DateTime), "1970-01-01", "2100-12-31",
-            ParseLimitsInInvariantCulture = true,
-            ErrorMessage = "Enter a valid release date")]
         public DateTime ReleaseDate { get; set; }
 
         [Column(TypeName = "decimal(18, 2)")]
