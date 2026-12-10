@@ -147,31 +147,8 @@ body {
     height: auto;
 }
 
-/* Navbar links */
-.navbar .nav-link {
-    color: #ffffff;
+.navbar-brand img {
+    max-height: 50px;
+    width: auto;
 }
 
-.navbar .nav-link:hover {
-    color: #00e5ff; /* color when you hover */
-}
-
-/* Navbar background (currently black from bg-black) */
-.navbar {
-    background-color: #111111 !important;
-}
-
-/* Links in the page body, like the blue "building Web apps" link */
-main a {
-    color: #00e5ff;
-}
-
-/* Headings like "Welcome to my gaming website." */
-h1, h2, h3 {
-    color: #ffffff;
-}
-
-/* Footer text and link */
-footer, footer a {
-    color: #cccccc;
-}
