@@ -181,13 +181,6 @@ public class GamesController : Controller
                 throw;
             }
 
-            // Remove old image once the new one is safely saved
-
-            if (newImageChosen && !string.IsNullOrEmpty(oldImageUrl))
-            {
-                await _blobService.DeleteFileAsync(oldImageUrl);
-            }
-
             return RedirectToAction(nameof(Index));
         }
 
